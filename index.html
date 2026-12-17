@@ -8,15 +8,40 @@
   <meta name="theme-color" content="#090d14" />
   <meta name="author" content="Arif Widiyanto" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://arifwidiyanto.web.id/" />
+  <link rel="canonical" href="https://0x4rif.me/" />
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="Arif Widiyanto" />
   <meta property="og:title" content="Arif Widiyanto — DevOps, Fullstack &amp; Systems Infrastructure" />
   <meta property="og:description" content="15+ years hands-on experience across DevOps, Fullstack Development, Multi-OS environments, and reliable systems infrastructure." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://arifwidiyanto.web.id/" />
-  <meta property="og:image" content="https://arifwidiyanto.web.id/assets/og-executive.png" />
+  <meta property="og:url" content="https://0x4rif.me/" />
+  <meta property="og:image" content="https://0x4rif.me/assets/og-executive.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Arif Widiyanto — DevOps, Fullstack &amp; Systems Infrastructure" />
+  <meta name="twitter:description" content="15+ years hands-on experience across DevOps, Fullstack Development, Multi-OS environments, and reliable systems infrastructure." />
+  <meta name="twitter:image" content="https://0x4rif.me/assets/og-executive.png" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Arif Widiyanto",
+    "url": "https://0x4rif.me/",
+    "image": "https://0x4rif.me/assets/profile-linkedin.jpg",
+    "jobTitle": "DevOps Engineer, Fullstack Developer & IT Specialist",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "South Jakarta",
+      "addressCountry": "ID"
+    },
+    "sameAs": [
+      "https://linkedin.com/in/arifwidiyanto",
+      "https://github.com/0x4riff"
+    ]
+  }
+  </script>
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -402,11 +427,14 @@
             <a href="https://wa.me/628174930077" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
               <i data-lucide="message-circle"></i> WhatsApp (+62 817-493-0077)
             </a>
-            <a href="mailto:arifwidi786@gmail.com" class="btn btn-secondary btn-lg">
+            <button type="button" id="copy-email-btn" class="btn btn-secondary btn-lg" data-email="arifwidi786@gmail.com">
               <i data-lucide="mail"></i> arifwidi786@gmail.com
-            </a>
+            </button>
             <a href="https://linkedin.com/in/arifwidiyanto" target="_blank" rel="noopener" class="btn btn-outline btn-lg">
               <i data-lucide="linkedin"></i> LinkedIn Profile
+            </a>
+            <a href="https://github.com/0x4riff" target="_blank" rel="noopener" class="btn btn-outline btn-lg">
+              <i data-lucide="github"></i> GitHub
             </a>
           </div>
 
@@ -425,6 +453,8 @@
     </div>
   </footer>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
     lucide.createIcons();
     document.getElementById('year').textContent = new Date().getFullYear();
@@ -433,7 +463,51 @@
     const navMenu = document.querySelector('.nav-menu');
     if (mobileToggle && navMenu) {
       mobileToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
+        const isOpen = navMenu.classList.toggle('active');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      navMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    const toast = document.getElementById('toast');
+    const showToast = (msg) => {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    };
+
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', async () => {
+        const email = copyEmailBtn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+          showToast('Email copied: ' + email);
+        } catch {
+          window.location.href = 'mailto:' + email;
+        }
+      });
+    }
+
+    const sections = document.querySelectorAll('.section');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach((sec) => {
+        sec.classList.add('reveal-section');
+        observer.observe(sec);
       });
     }
   </script>
